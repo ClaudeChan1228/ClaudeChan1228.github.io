@@ -1,0 +1,1055 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="彼得陈奇">
+  <meta name="keywords" content="SAP,ERP,ABAP,股票投资,乒乓球,心理学">
+  
+    <meta name="description" content="生产订单关闭后被重复打开的识别与统计：AUFK 认人、JEST 看现在、JCDS 看过程，三张表不是平铺关联而是一条固定判断链。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SAP 生产订单状态与打开记录——AUFK &#x2F; JEST &#x2F; JCDS 三表判读笔记">
+<meta property="og:url" content="https://claudechan1228.github.io/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-production-order-status-aufk-jest-jcds/index.html">
+<meta property="og:site_name" content="彼得陈奇的个人博客">
+<meta property="og:description" content="生产订单关闭后被重复打开的识别与统计：AUFK 认人、JEST 看现在、JCDS 看过程，三张表不是平铺关联而是一条固定判断链。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-02T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T03:26:00.588Z">
+<meta property="article:author" content="彼得陈奇">
+<meta property="article:tag" content="SAP">
+<meta property="article:tag" content="生产订单">
+<meta property="article:tag" content="AUFK">
+<meta property="article:tag" content="JEST">
+<meta property="article:tag" content="JCDS">
+<meta property="article:tag" content="状态管理">
+<meta property="article:tag" content="报表口径">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>SAP 生产订单状态与打开记录——AUFK / JEST / JCDS 三表判读笔记 - 彼得陈奇的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"claudechan1228.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>彼得陈奇的个人博客</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/moments/" target="_self">
+                
+                <span>动态</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/reading/" target="_self">
+                
+                <span>阅读</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/moments/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>动态</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/reading/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>阅读</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="SAP 生产订单状态与打开记录——AUFK / JEST / JCDS 三表判读笔记"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-03 00:00" pubdate>
+          2026-12-03
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          25 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">SAP 生产订单状态与打开记录——AUFK / JEST / JCDS 三表判读笔记</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026-12-03
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>生产订单在关闭或技术完成后，因为业务需要被重新打开、继续生产或收货，是很常见的事。偶发一两次无所谓，但如果一张订单反复&quot;关了又开&quot;，交期口径和成本归集都会变得很难解释。</p>
+<p>于是就有了这类报表需求：<strong>找出那些现在仍然开着、但历史上被反复打开过的订单。</strong></p>
+<p>需求本身一句话，落到表上却要小心。因为它其实同时问了三件事：</p>
+<ul>
+<li>这张订单<strong>现在</strong>是什么状态？</li>
+<li>这张订单<strong>历史上</strong>被打开过几次？</li>
+<li>初次和末次打开，是不是都发生在订单结束那个月？</li>
+</ul>
+<p>三件事，三张表，但顺序不能乱。</p>
+<hr>
+<h2 id="一、三张表各管一段">一、三张表各管一段</h2>
+<h3 id="AUFK-——-订单的-身份证">AUFK —— 订单的&quot;身份证&quot;</h3>
+<p>订单抬头主数据，一张生产订单一行。除了订单号、工厂、自定义 MO 这些业务属性，它最关键的一个字段是：<strong>该订单在状态管理中的对象号</strong>。</p>
+<p>业务上它回答：这张订单是谁、属于哪个工厂、在状态系统里对应哪个对象。</p>
+<blockquote>
+<p>注意：状态表和变更表关联订单，靠的是<strong>对象号</strong>，不是业务订单号。这两个东西长得像但不等价，写代码时混用过一次就会记一辈子。</p>
+</blockquote>
+<h3 id="JEST-——-订单的-当前状态快照">JEST —— 订单的&quot;当前状态快照&quot;</h3>
+<p>对象状态表，一行代表某个对象的一个状态。同一张订单可以<strong>同时</strong>存在多个有效状态；已经失效的状态不会删除，而是被标记为失效（inactive）。</p>
+<p>业务上它回答：这张订单<strong>现在</strong>处于什么状态。它只保留结果，不保留过程。</p>
+<h3 id="JCDS-——-订单的-状态变更流水">JCDS —— 订单的&quot;状态变更流水&quot;</h3>
+<p>状态变更凭证表，一行代表一次状态变更，记录变更号、本次涉及的状态、变更类型、变更日期。</p>
+<p>业务上它回答：这张订单的状态<strong>历史上</strong>怎么变过。判断&quot;是否被重新打开&quot;，依据就是这里有没有出现<strong>下达状态（REL）的更新记录</strong>。</p>
+<h3 id="三者的关系">三者的关系</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs text">        ┌─────────────────────┐<br>        │   AUFK  订单抬头     │<br>        │  (订单号 / 工厂 /    │<br>        │   对象号 OBJNR)      │<br>        └──────────┬──────────┘<br>                   │ OBJNR<br>        ┌──────────┴──────────┐<br>        │                     │<br>        ▼                     ▼<br>┌───────────────┐     ┌───────────────┐<br>│      JEST     │     │      JCDS     │<br>│  当前有效状态  │     │  状态变更流水  │<br>│  （只看结果）  │     │  （只看过程）  │<br>└───────────────┘     └───────────────┘<br></code></pre></td></tr></table></figure>
+<ul>
+<li>订单 ↔ 当前状态：一对多</li>
+<li>订单 ↔ 变更流水：一对多</li>
+<li>关联键统一为对象号，在订单抬头中唯一确定</li>
+</ul>
+<hr>
+<h2 id="二、重点：这不是一次-JOIN，而是一条判断链">二、重点：这不是一次 JOIN，而是一条判断链</h2>
+<p>这是我整理这份笔记时最想强调的一点。很多报表出问题，不是因为字段挑错了，而是因为<strong>把三张表平铺到一张 SQL 里一起 join</strong>，然后各条件 AND 在一起。</p>
+<p>真实业务上是<strong>有先后顺序</strong>的：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs text">[1] 按工厂 / 订单 / 物料 / 开始日期<br>    圈定订单范围及项目行<br>              │<br>              ▼<br>[2] 按对象号去重（一个对象一行）<br>              │<br>              ▼<br>[3] 读取 JEST 当前【有效】状态<br>              │<br>              ▼<br>[4] 按优先级定出订单当前状态<br>              │<br>              ▼<br>[5] 当前状态 = 关闭？ ──是──▶ 直接不输出<br>              │否<br>              ▼<br>[6] 读取 JCDS 历史上&quot;下达&quot;变更记录<br>              │<br>              ▼<br>[7] 按对象号归并：次数 / 首次 / 末次<br>              │<br>              ▼<br>[8] 没有任何打开记录？ ──是──▶ 不输出<br>              │否<br>              ▼<br>[9] 逐项目行输出<br>    并计算&quot;是否当月重复关闭&quot;<br></code></pre></td></tr></table></figure>
+<p>为什么顺序重要：</p>
+<p><strong>先筛当前状态、再数历史</strong>，和<strong>先数历史、再筛当前</strong>，结果集是不同的。已关闭的订单压根不该进入历史统计——它们不是&quot;重复打开&quot;这个问题的观测对象，只是被关掉的样本。如果先聚合再过滤，你会得到一张&quot;打开次数分布&quot;，然后才发现里面一半早就关了，口径已经脏了。</p>
+<p>一句话记法：</p>
+<blockquote>
+<p><strong>JEST 决定谁有资格进场，JCDS 决定进场之后算几分。</strong></p>
+</blockquote>
+<hr>
+<h2 id="三、状态优先级：多个有效状态怎么算">三、状态优先级：多个有效状态怎么算</h2>
+<p>JEST 里一张订单可能同时挂着多条有效状态，所以必须先定&quot;当前状态&quot;。</p>
+<table>
+<thead>
+<tr>
+<th>业务状态</th>
+<th>说明</th>
+<th>本场景中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已下达 REL</td>
+<td>订单已释放，可执行</td>
+<td>判定&quot;打开&quot;的状态</td>
+</tr>
+<tr>
+<td>技术完成 TECO</td>
+<td>生产已技术完成</td>
+<td>优先级高于已下达</td>
+</tr>
+<tr>
+<td>关闭 CLSD</td>
+<td>订单已关闭</td>
+<td>最高优先级；若为当前状态则不输出</td>
+</tr>
+</tbody>
+</table>
+<p>取优先级：<strong>关闭 &gt; 技术完成 &gt; 已下达</strong>。</p>
+<p>四条边界规则：</p>
+<ol>
+<li>只取当前<strong>有效</strong>状态，失效状态不参与判断；</li>
+<li>多状态并存时按上述优先级取最高；</li>
+<li>一个有效状态都没有 → 不输出；</li>
+<li>当前状态为关闭 → 不输出。</li>
+</ol>
+<p>第 3 条容易漏。没有状态记录的订单不是&quot;没关闭&quot;，它是&quot;状态缺失&quot;，属于脏数据，不该混进正常输出。</p>
+<hr>
+<h2 id="四、统计口径表">四、统计口径表</h2>
+<p>口径这件事，写清楚比写聪明重要。同一份报表，两个人口头对齐一次，下周就可能有第三种理解。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开次数</td>
+<td>该订单历史上<strong>下达状态被更新的记录条数</strong></td>
+</tr>
+<tr>
+<td>初次打开时间</td>
+<td>首次下达变更对应的日期（既定业务口径）</td>
+</tr>
+<tr>
+<td>末次打开时间</td>
+<td>最后一次下达变更对应的日期</td>
+</tr>
+<tr>
+<td>是否当月重复关闭</td>
+<td>初次打开、末次打开、订单结束日期三者<strong>年月一致</strong></td>
+</tr>
+<tr>
+<td>状态与次数归属</td>
+<td><strong>订单级</strong>，同一订单多个项目行共享同一状态与次数</td>
+</tr>
+<tr>
+<td>物料与日期归属</td>
+<td><strong>项目行级</strong>，每个项目行独立展示</td>
+</tr>
+</tbody>
+</table>
+<p>最后两行是这类报表的经典陷阱：订单头的信息 + 项目行的明细，混在一张结果表里输出，一 join 就<strong>计数翻倍</strong>。</p>
+<p>所以处理方式很明确：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">订单级  → 状态、打开次数、首次/末次日期   （只算一次）<br>项目行级 → 物料、日期、当月重复标记        （逐行展开）<br></code></pre></td></tr></table></figure>
+<p>先在订单级算完聚合，再向下展开到项目行。反过来做，你会得到一张自己和业务都对不上数的表。</p>
+<hr>
+<h2 id="五、几个必须提前问清的地方">五、几个必须提前问清的地方</h2>
+<p>整理过程中留下三个问号，都是会直接改变报表数字的，建议在开发前就跟业务敲定：</p>
+<p><strong>1. 打开次数里要不要扣掉首次下达？</strong></p>
+<p>JCDS 中，订单第一次被下达本身也会留下一条记录。那么&quot;打开次数&quot;这个自然含了一次——如果按 ≥1 就算&quot;被打开过&quot;，那每张正常下达的订单都命中了。实际口径很可能是 <strong>≥2 才算重复打开</strong>，但这一点最好写进需求，而不是靠默契。</p>
+<p><strong>2. 按&quot;记录条数&quot;还是按&quot;变更号&quot;计数？</strong></p>
+<p>如果一个变更号里一次带了多个状态，或者同一张订单在同一天被改了两回，条数会被放大。这两个数在&quot;频次&quot;语义下差别不小：一个衡量动作次数，一个衡量凭证数。</p>
+<p><strong>3. &quot;初次打开时间&quot;是业务口径，不是通用定义</strong></p>
+<p>这条笔记里明确写了：采用的是既定业务口径，即首次下达变更记录。不同团队对&quot;首次打开&quot;可能有别的理解（比如首次进入 REL 之后又被撤销再下达的那一次）。跨团队复用这个报表时，这句话要跟着走。</p>
+<hr>
+<h2 id="六、结论">六、结论</h2>
+<p>三张表串起来，其实就是一条判断链：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">AUFK  → 谁、对象号是什么          （起点、关联键）<br>JEST  → 现在还开着吗              （准入资格）<br>JCDS  → 历史上被打开过几次、何时   （量化指标）<br></code></pre></td></tr></table></figure>
+<p>业务判断顺序是固定的：</p>
+<p><strong>先看当前是否关闭 → 再看历史上打开过几次 → 最后判断是否属于当月重复关闭。</strong></p>
+<p>已关闭、无有效状态、无打开记录的订单，都不进入输出。</p>
+<p>写这类报表，真正花时间的从来不是写 SQL，而是把&quot;打开次数&quot;&quot;当前状态&quot;&quot;当月重复&quot;这三个词，和业务对齐到同一个意思上。口径定死了，代码就是照抄；口径含糊，代码写得再漂亮也只是一份能跑通的误会。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="category-chain-item">PO接口开发</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/SAP/" class="print-no-link">#SAP</a>
+      
+        <a href="/tags/%E7%94%9F%E4%BA%A7%E8%AE%A2%E5%8D%95/" class="print-no-link">#生产订单</a>
+      
+        <a href="/tags/AUFK/" class="print-no-link">#AUFK</a>
+      
+        <a href="/tags/JEST/" class="print-no-link">#JEST</a>
+      
+        <a href="/tags/JCDS/" class="print-no-link">#JCDS</a>
+      
+        <a href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/" class="print-no-link">#状态管理</a>
+      
+        <a href="/tags/%E6%8A%A5%E8%A1%A8%E5%8F%A3%E5%BE%84/" class="print-no-link">#报表口径</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>SAP 生产订单状态与打开记录——AUFK / JEST / JCDS 三表判读笔记</div>
+      <div>https://claudechan1228.github.io/SAP/PO接口开发/sap-production-order-status-aufk-jest-jcds/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>彼得陈奇</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月3日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/vc-history-ch8-google-three-impossibles/" title="读《风险投资史》第八章——谷歌的“三个不可能”，和议价权的悄悄翻转">
+                        <span class="hidden-mobile">读《风险投资史》第八章——谷歌的“三个不可能”，和议价权的悄悄翻转</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
