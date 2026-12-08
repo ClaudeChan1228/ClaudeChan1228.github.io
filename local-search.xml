@@ -207,11 +207,11 @@
     
     <tags>
       
+      <tag>重心控制</tag>
+      
       <tag>训练笔记</tag>
       
       <tag>左推右攻</tag>
-      
-      <tag>重心控制</tag>
       
       <tag>步法与节奏</tag>
       
@@ -252,8 +252,6 @@
       
       <tag>步法启动</tag>
       
-      <tag>重心控制</tag>
-      
       <tag>训练复盘</tag>
       
       <tag>还原意识</tag>
@@ -261,6 +259,8 @@
       <tag>正反手判断</tag>
       
       <tag>反手拉球</tag>
+      
+      <tag>重心控制</tag>
       
     </tags>
     
@@ -575,9 +575,9 @@
     
     <tags>
       
-      <tag>SAP PO</tag>
-      
       <tag>OAuth</tag>
+      
+      <tag>SAP PO</tag>
       
       <tag>REST API</tag>
       
@@ -645,13 +645,13 @@
     
     <tags>
       
-      <tag>OAuth</tag>
-      
       <tag>API</tag>
       
       <tag>认证</tag>
       
       <tag>Basic Auth</tag>
+      
+      <tag>OAuth</tag>
       
       <tag>JWT</tag>
       
@@ -723,11 +723,11 @@
       
       <tag>价值投资</tag>
       
-      <tag>安全边际</tag>
-      
       <tag>DCF</tag>
       
       <tag>折现率</tag>
+      
+      <tag>安全边际</tag>
       
     </tags>
     
@@ -762,9 +762,9 @@
       
       <tag>巴菲特</tag>
       
-      <tag>复利</tag>
-      
       <tag>安全边际</tag>
+      
+      <tag>复利</tag>
       
     </tags>
     
