@@ -8,8 +8,10 @@
 <head>
   <meta charset="UTF-8">
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/site-icon.png">
+  <link rel="icon" href="/img/site-icon.png">
+  
+    <link rel="canonical" href="https://claudechan1228.github.io/SAP/ABAP开发/bapi-incominginvoice-park-guide/"/>
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
@@ -19,34 +21,36 @@
   <meta name="author" content="彼得陈奇">
   <meta name="keywords" content="SAP,ERP,ABAP,股票投资,乒乓球,心理学">
   
-    <meta name="description" content="引言 BAPI_INCOMINGINVOICE_PARK 是 SAP MM 模块中用于创建预制采购发票（Park Invoice） 的标准 BAPI。在采购入库（MIGO &#x2F; BAPI_GOODSMVT_CREATE）完成后，程序调用该 BAPI 将采购发票预制到 SAP 中，从而形成 采购订单 → 入库 → 发票 的完整 MM 业务闭环。 本文基于实际接口开发经验，梳理了从组装发票行项目到调用">
+    <meta name="description" content="BAPI_INCOMINGINVOICE_PARK创建预制采购发票，通过REF_DOC、REF_DOC_YEAR、REF_DOC_IT关联入库物料凭证，累计含税金额并组装抬头，成功后COMMIT保存发票号，失败则ROLLBACK。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="使用 BAPI_INCOMINGINVOICE_PARK 创建预制采购发票">
 <meta property="og:url" content="https://claudechan1228.github.io/SAP/ABAP%E5%BC%80%E5%8F%91/bapi-incominginvoice-park-guide/index.html">
 <meta property="og:site_name" content="彼得陈奇的个人博客">
-<meta property="og:description" content="引言 BAPI_INCOMINGINVOICE_PARK 是 SAP MM 模块中用于创建预制采购发票（Park Invoice） 的标准 BAPI。在采购入库（MIGO &#x2F; BAPI_GOODSMVT_CREATE）完成后，程序调用该 BAPI 将采购发票预制到 SAP 中，从而形成 采购订单 → 入库 → 发票 的完整 MM 业务闭环。 本文基于实际接口开发经验，梳理了从组装发票行项目到调用">
+<meta property="og:description" content="BAPI_INCOMINGINVOICE_PARK创建预制采购发票，通过REF_DOC、REF_DOC_YEAR、REF_DOC_IT关联入库物料凭证，累计含税金额并组装抬头，成功后COMMIT保存发票号，失败则ROLLBACK。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-21T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-06-26T08:56:49.566Z">
 <meta property="article:author" content="彼得陈奇">
 <meta property="article:tag" content="ABAP">
 <meta property="article:tag" content="BAPI">
-<meta property="article:tag" content="MM">
-<meta property="article:tag" content="接口开发">
 <meta property="article:tag" content="采购发票">
 <meta property="article:tag" content="发票预制">
+<meta property="article:tag" content="MM">
+<meta property="article:tag" content="接口开发">
 <meta property="article:tag" content="BAPI_INCOMINGINVOICE_PARK">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
+    <link rel="alternate" type="application/rss+xml" title="彼得陈奇的个人博客" href="/rss.xml">
+  
   <title>使用 BAPI_INCOMINGINVOICE_PARK 创建预制采购发票 - 彼得陈奇的个人博客</title>
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+  <link  rel="stylesheet" href="/vendor/css/bootstrap.min.css" />
 
 
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/vendor/github-markdown.min.css" />
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
 
@@ -74,11 +78,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/library.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"claudechan1228.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"claudechan1228.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml?v=b2e459f96b","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -100,7 +108,7 @@
   <header>
     
 
-<div class="header-inner" style="height: 70vh;">
+<div class="header-inner" style="height: 48vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
@@ -146,9 +154,21 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
+              <a class="nav-link" href="/topics/" target="_self">
                 
-                <span>标签</span>
+                <span>专题</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                
+                <span>归档</span>
               </a>
             </li>
           
@@ -173,6 +193,18 @@
               <a class="nav-link" href="/reading/" target="_self">
                 
                 <span>阅读</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/kanban/" target="_self">
+                
+                <span>看板</span>
               </a>
             </li>
           
@@ -248,10 +280,24 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/tags/" target="_self">
+              <a href="/topics/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-link-fill"></i>
-                  <span>标签</span>
+                  <span>专题</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>归档</span>
                 </div>
               </a>
             </div>
@@ -280,6 +326,20 @@
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-link-fill"></i>
                   <span>阅读</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/kanban/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>看板</span>
                 </div>
               </a>
             </div>
@@ -329,13 +389,13 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+     style="background: url('/img/lighthouse.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="使用 BAPI_INCOMINGINVOICE_PARK 创建预制采购发票"></span>
+            <span id="subtitle">使用 BAPI_INCOMINGINVOICE_PARK 创建预制采购发票</span>
           
         </div>
 
@@ -620,7 +680,7 @@
             
             <hr/>
             <div>
-              <div class="post-metas my-3">
+              <aside class="lib-related"><a href="/topics/#sap">SAP 专题 →</a><b>延伸阅读</b><a href="/SAP/ABAP开发/bapi-goodsmvt-cancel-guide/">使用 BAPI_GOODSMVT_CANCEL 冲销物料凭证</a><a href="/SAP/ABAP开发/bapi-goodsmvt-create-gr-guide/">使用 BAPI_GOODSMVT_CREATE 进行采购入库（101）过账</a><a href="/SAP/ABAP开发/abap-read-text-function/">SAP ABAP 长文本读取完整指南</a></aside><div class="post-metas my-3">
   
     <div class="post-meta mr-3 d-flex align-items-center">
       <i class="iconfont icon-category"></i>
@@ -658,13 +718,13 @@
       
         <a href="/tags/BAPI/" class="print-no-link">#BAPI</a>
       
-        <a href="/tags/MM/" class="print-no-link">#MM</a>
-      
-        <a href="/tags/%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="print-no-link">#接口开发</a>
-      
         <a href="/tags/%E9%87%87%E8%B4%AD%E5%8F%91%E7%A5%A8/" class="print-no-link">#采购发票</a>
       
         <a href="/tags/%E5%8F%91%E7%A5%A8%E9%A2%84%E5%88%B6/" class="print-no-link">#发票预制</a>
+      
+        <a href="/tags/MM/" class="print-no-link">#MM</a>
+      
+        <a href="/tags/%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="print-no-link">#接口开发</a>
       
         <a href="/tags/BAPI-INCOMINGINVOICE-PARK/" class="print-no-link">#BAPI_INCOMINGINVOICE_PARK</a>
       
@@ -723,9 +783,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/SAP/ABAP%E5%BC%80%E5%8F%91/bapi-goodsmvt-create-gr-guide/" title="使用 BAPI_GOODSMVT_CREATE 进行采购入库（101）过账">
+                      <a href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-rest-adapter-module-config/" title="SAP PO REST Adapter Module Configuration —— XML 与 JSON 转换配置指南">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">使用 BAPI_GOODSMVT_CREATE 进行采购入库（101）过账</span>
+                        <span class="hidden-mobile">SAP PO REST Adapter Module Configuration —— XML 与 JSON 转换配置指南</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -733,8 +793,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/%E4%B9%92%E4%B9%93%E7%90%83/%E6%AF%94%E8%B5%9B/table-tennis-first-competition-reflection/" title="第一次正式业余比赛赛后反思 — 基本功才是比赛胜负的关键">
-                        <span class="hidden-mobile">第一次正式业余比赛赛后反思 — 基本功才是比赛胜负的关键</span>
+                      <a href="/SAP/ABAP%E5%BC%80%E5%8F%91/bapi-goodsmvt-cancel-guide/" title="使用 BAPI_GOODSMVT_CANCEL 冲销物料凭证">
+                        <span class="hidden-mobile">使用 BAPI_GOODSMVT_CANCEL 冲销物料凭证</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -793,12 +853,6 @@
   
 
 
-  
-  
-
-
-
-
 
 
 
@@ -839,7 +893,7 @@
     
   </main>
 
-  <footer>
+  <footer><div class="lib-footer"><a href="/topics/">专题</a> · <a href="/tags/">标签</a> · <a href="/rss.xml">RSS 订阅</a></div>
     <div class="footer-inner">
   
     <div class="footer-content">
@@ -854,38 +908,12 @@
 
   <!-- Scripts -->
   
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
 
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/vendor/jquery.min.js" ></script>
+<script  src="/vendor/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 
@@ -899,7 +927,7 @@
 
   
 <script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+  Fluid.utils.createScript('/vendor/tocbot.min.js', function() {
     var toc = jQuery('#toc');
     if (toc.length === 0 || !window.tocbot) { return; }
     var boardCtn = jQuery('#board-ctn');
@@ -1001,14 +1029,14 @@
 </script>
 
 
-  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+  <script src=/vendor/clipboard.min.js></script>
 
   <script>Fluid.plugins.codeWidget();</script>
 
 
   
 <script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+  Fluid.utils.createScript('/vendor/anchor.min.js', function() {
     window.anchors.options = {
       placement: CONFIG.anchorjs.placement,
       visible  : CONFIG.anchorjs.visible
@@ -1054,50 +1082,7 @@
 
   <script>Fluid.plugins.imageCaption();</script>
 
-  
-      <script>
-        if (!window.MathJax) {
-          window.MathJax = {
-            tex    : {
-              inlineMath: { '[+]': [['$', '$']] }
-            },
-            loader : {
-              load: ['ui/lazy']
-            },
-            options: {
-              renderActions: {
-                insertedScript: [200, () => {
-                  document.querySelectorAll('mjx-container').forEach(node => {
-                    let target = node.parentNode;
-                    if (target.nodeName.toLowerCase() === 'li') {
-                      target.parentNode.classList.add('has-jax');
-                    }
-                  });
-                }, '', false]
-              }
-            }
-          };
-        } else {
-          MathJax.startup.document.state(0);
-          MathJax.texReset();
-          MathJax.typeset();
-          MathJax.typesetPromise();
-        }
-
-        Fluid.events.registerRefreshCallback(function() {
-          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
-            MathJax.startup.document.state(0);
-            MathJax.texReset();
-            MathJax.typeset();
-            MathJax.typesetPromise();
-          }
-        });
-      </script>
-    
-
-  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
-
-  <script  src="/js/local-search.js" ></script>
+  <script  src="/js/library-search.js" ></script>
 
 
 

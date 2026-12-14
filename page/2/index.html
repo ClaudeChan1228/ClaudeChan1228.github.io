@@ -8,8 +8,10 @@
 <head>
   <meta charset="UTF-8">
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/site-icon.png">
+  <link rel="icon" href="/img/site-icon.png">
+  
+    <link rel="canonical" href="https://claudechan1228.github.io/page/2/"/>
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
@@ -37,9 +39,11 @@
   
   
   
+    <link rel="alternate" type="application/rss+xml" title="彼得陈奇的个人博客" href="/rss.xml">
+  
   <title>彼得陈奇的个人博客</title>
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+  <link  rel="stylesheet" href="/vendor/css/bootstrap.min.css" />
 
 
 
@@ -65,11 +69,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/library.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"claudechan1228.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"claudechan1228.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml?v=b2e459f96b","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -85,13 +93,13 @@
 <meta name="generator" content="Hexo 7.3.0"></head>
 
 
-<body>
+<body class="lib-home">
   
 
   <header>
     
 
-<div class="header-inner" style="height: 100vh;">
+<div class="header-inner" style="height: 45vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
@@ -137,9 +145,21 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
+              <a class="nav-link" href="/topics/" target="_self">
                 
-                <span>标签</span>
+                <span>专题</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                
+                <span>归档</span>
               </a>
             </li>
           
@@ -164,6 +184,18 @@
               <a class="nav-link" href="/reading/" target="_self">
                 
                 <span>阅读</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/kanban/" target="_self">
+                
+                <span>看板</span>
               </a>
             </li>
           
@@ -239,10 +271,24 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/tags/" target="_self">
+              <a href="/topics/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-link-fill"></i>
-                  <span>标签</span>
+                  <span>专题</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>归档</span>
                 </div>
               </a>
             </div>
@@ -271,6 +317,20 @@
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-link-fill"></i>
                   <span>阅读</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/kanban/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>看板</span>
                 </div>
               </a>
             </div>
@@ -320,23 +380,19 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+     style="background: url('/img/lighthouse.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="我为能不断学习与进步而感到喜悦"></span>
+            <span id="subtitle">我为能不断学习与进步而感到喜悦</span>
           
         </div>
 
         
       </div>
 
-      
-        <div class="scroll-down-bar">
-          <i class="iconfont icon-arrowdown"></i>
-        </div>
       
     </div>
   </div>
@@ -352,789 +408,19 @@
     
       <div class="container nopadding-x-md">
         <div id="board"
-          style="margin-top: 0">
+          >
           
           <div class="container">
             <div class="row">
-              <div class="col-12 col-md-10 m-auto">
+              <div class="col-12 m-auto">
                 
-
-<h1 style="display: none">彼得陈奇的个人博客</h1>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/%E4%B9%92%E4%B9%93%E7%90%83/%E8%AE%AD%E7%BB%83/my-table-tennis-tactics-system/" target="_self">
-          我的乒乓球战术体系——三套发球衔接与固定落点
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/%E4%B9%92%E4%B9%93%E7%90%83/%E8%AE%AD%E7%BB%83/my-table-tennis-tactics-system/" target="_self">
-        <div>
-          最近，我把实战中经常使用的三套战术重新梳理了一遍。 它们并不是三个彼此孤立的套路，而是同一套思路的三种展开：  先用发球把对方调到一个明确的落点，再用劈长或线路压迫诱导相对固定的回球，最后用快带抢线路。  我现阶段的重点，不是临场穷尽所有变化，而是把高概率路线练成条件反射。发球之后提前知道下一板要去哪里、用哪一面、准备什么板形，才能真正减少犹豫。  一、三套战术的整体结构    战术 第一板发球
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-09-06 00:00" pubdate>
-              2026-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E4%B9%92%E4%B9%93%E7%90%83/" class="category-chain-item">乒乓球</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/%E4%B9%92%E4%B9%93%E7%90%83/%E8%AE%AD%E7%BB%83/" class="category-chain-item">训练</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E6%88%98%E6%9C%AF%E4%BD%93%E7%B3%BB/">#战术体系</a>
-            
-              <a href="/tags/%E5%8F%91%E7%90%83%E6%8A%A2%E6%94%BB/">#发球抢攻</a>
-            
-              <a href="/tags/%E6%9D%A1%E4%BB%B6%E5%8F%8D%E5%B0%84/">#条件反射</a>
-            
-              <a href="/tags/%E5%8A%88%E9%95%BF/">#劈长</a>
-            
-              <a href="/tags/%E5%8B%BE%E6%89%8B%E5%8F%91%E7%90%83/">#勾手发球</a>
-            
-              <a href="/tags/%E6%AD%A3%E6%89%8B%E5%BF%AB%E5%B8%A6/">#正手快带</a>
-            
-              <a href="/tags/%E5%8F%8D%E6%89%8B%E5%BF%AB%E5%B8%A6/">#反手快带</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/mastering-cycles-framework/" target="_self">
-          《周期》：构建周期判断框架，在极端中寻找机会
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/mastering-cycles-framework/" target="_self">
-        <div>
-          &quot;历史不会重演细节，过程却会重复相似。&quot; —— 马克·吐温（作者引用）  读完霍华德·马克斯的《周期》，我把114条划线和58条想法重新梳理了一遍。这些散落在各章的经济、盈利、心理、信贷周期片段，放在一起看，指向同一个核心问题：当下处在什么位置？这些力量在相互强化，还是开始背离？ 马克斯在书中反复强调：我们无法预测市场何时见顶或见底，但可以判断不同结果的相对概率。这种概率判断
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-31 00:00" pubdate>
-              2026-08-31
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%8A%95%E8%B5%84/" class="category-chain-item">投资</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/" class="category-chain-item">理念</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">#读书笔记</a>
-            
-              <a href="/tags/%E5%91%A8%E6%9C%9F/">#周期</a>
-            
-              <a href="/tags/%E9%9C%8D%E5%8D%8E%E5%BE%B7%C2%B7%E9%A9%AC%E5%85%8B%E6%96%AF/">#霍华德·马克斯</a>
-            
-              <a href="/tags/%E5%B8%82%E5%9C%BA%E6%83%85%E7%BB%AA/">#市场情绪</a>
-            
-              <a href="/tags/%E4%BF%A1%E8%B4%B7%E5%91%A8%E6%9C%9F/">#信贷周期</a>
-            
-              <a href="/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86/">#风险管理</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-rest-receiver-http-400-error-handling/" target="_self">
-          SAP PO REST Receiver Adapter 处理 HTTP 400 错误返回报文
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-rest-receiver-http-400-error-handling/" target="_self">
-        <div>
-          记录 SAP PO 在调用 REST 接口时，对方系统返回 HTTP 400 但同时包含业务错误信息的场景下，如何配置 Error Handling 以正常接收返回报文。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-17 00:00" pubdate>
-              2026-08-17
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="category-chain-item">PO接口开发</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/SAP-PO/">#SAP PO</a>
-            
-              <a href="/tags/REST-Adapter/">#REST Adapter</a>
-            
-              <a href="/tags/Error-Handling/">#Error Handling</a>
-            
-              <a href="/tags/HTTP-400/">#HTTP 400</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/%E5%BF%83%E7%90%86%E5%AD%A6/%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86/social-approval-in-internet-communities/" target="_self">
-          互联网社群中的社会认同：从心理机制到行为表演
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/%E5%BF%83%E7%90%86%E5%AD%A6/%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86/social-approval-in-internet-communities/" target="_self">
-        <div>
-          引言 为什么现代互联网社群总给人一种&quot;充满极度渴望认同的人&quot;的感觉？为什么对立话题在网络上如此盛行？当我们观察社交媒体上的种种争论、表态与站队时，背后究竟是什么心理机制在驱动？ 本文将从心理学视角，探讨社会认同在现代互联网社群中的表现、机制以及心理本质，帮助我们以更理性、包容的心态看待网络环境。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-10 00:00" pubdate>
-              2026-08-10
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E5%BF%83%E7%90%86%E5%AD%A6/" class="category-chain-item">心理学</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/%E5%BF%83%E7%90%86%E5%AD%A6/%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86/" class="category-chain-item">社会心理</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E7%A4%BE%E4%BC%9A%E8%AE%A4%E5%90%8C/">#社会认同</a>
-            
-              <a href="/tags/%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86%E5%AD%A6/">#社会心理学</a>
-            
-              <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91%E7%A4%BE%E7%BE%A4/">#互联网社群</a>
-            
-              <a href="/tags/%E8%A1%8C%E4%B8%BA%E5%BF%83%E7%90%86%E5%AD%A6/">#行为心理学</a>
-            
-              <a href="/tags/%E9%98%BF%E5%BE%B7%E5%8B%92%E5%BF%83%E7%90%86%E5%AD%A6/">#阿德勒心理学</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/investment-cycle-risk-attitude/" target="_self">
-          《周期》读书笔记：风险态度周期——市场钟摆与投资者情绪
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/investment-cycle-risk-attitude/" target="_self">
-        <div>
-          引言 霍华德·马克斯在《周期》中揭示了一个重要现象：市场价格的波动并不仅仅来源于企业基本面的变化，更重要的是来源于投资者对风险认知的变化。投资者并非始终理性地评估风险，而是在风险容忍与风险规避之间不断摆动。 这种摆动类似于钟摆：  当市场上涨、赚钱效应增强时，投资者逐渐乐观，风险容忍度提高 当市场下跌、亏损扩大时，投资者逐渐恐惧，风险规避增强  而市场的大部分机会，往往诞生于这种心理摆动的极端位置
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-08 00:00" pubdate>
-              2026-08-08
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%8A%95%E8%B5%84/" class="category-chain-item">投资</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/" class="category-chain-item">理念</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">#读书笔记</a>
-            
-              <a href="/tags/%E6%8A%95%E8%B5%84/">#投资</a>
-            
-              <a href="/tags/%E5%91%A8%E6%9C%9F/">#周期</a>
-            
-              <a href="/tags/%E9%9C%8D%E5%8D%8E%E5%BE%B7%C2%B7%E9%A9%AC%E5%85%8B%E6%96%AF/">#霍华德·马克斯</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-oauth-query-param-workaround/" target="_self">
-          SAP PO OAuth认证失败的Query Parameter替代方案
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-oauth-query-param-workaround/" target="_self">
-        <div>
-          背景 在SAP PO（Process Orchestration）中配置OAuth认证时，有时会遇到标准OAuth配置不成功的情况。本文介绍一种通过Query Parameter传递access_token的替代方案。 前提条件：目标接口必须支持通过Query Parameter进行认证。 解决方案概述 整体思路是将OAuth认证过程分为两步：  先调用OAuth接口获取access_token
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-06 00:00" pubdate>
-              2026-08-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="category-chain-item">PO接口开发</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/OAuth/">#OAuth</a>
-            
-              <a href="/tags/SAP-PO/">#SAP PO</a>
-            
-              <a href="/tags/REST-API/">#REST API</a>
-            
-              <a href="/tags/UDF/">#UDF</a>
-            
-              <a href="/tags/Integration/">#Integration</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-rest-response-mapping-error-solution/" target="_self">
-          SAP PO REST接口返回映射报错：Content is not allowed in prolog 解决方案
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/sap-po-rest-response-mapping-error-solution/" target="_self">
-        <div>
-          问题背景 在 SAP PO 中配置 SOAP to REST 接口时，接口测试调用失败，需要排查并解决映射相关问题。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-07-29 20:32" pubdate>
-              2026-07-29
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="category-chain-item">PO接口开发</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/SAP-PO/">#SAP PO</a>
-            
-              <a href="/tags/REST-Adapter/">#REST Adapter</a>
-            
-              <a href="/tags/SOAP-to-REST/">#SOAP to REST</a>
-            
-              <a href="/tags/%E6%8E%A5%E5%8F%A3%E6%98%A0%E5%B0%84/">#接口映射</a>
-            
-              <a href="/tags/%E6%8A%A5%E9%94%99%E6%8E%92%E6%9F%A5/">#报错排查</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/api-authentication-methods/" target="_self">
-          API认证方式详解：从Basic Auth到OAuth 2.0
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/api-authentication-methods/" target="_self">
-        <div>
-          在使用POSTMAN测试外围系统API时，我发现Basic Auth认证的本质其实很简单：将USERNAME:PASSWORD这串字符进行Base64编码，然后在HTTP请求头中添加Authorization: Basic &lt;token&gt;即可。这个发现促使我系统梳理一下API认证的各种方式。 Basic Auth (基础认证) 工作原理  凭证拼接：将用户名和密码用冒号连接：usern
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-07-29 20:21" pubdate>
-              2026-07-29
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/SAP/PO%E6%8E%A5%E5%8F%A3%E5%BC%80%E5%8F%91/" class="category-chain-item">PO接口开发</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/API/">#API</a>
-            
-              <a href="/tags/%E8%AE%A4%E8%AF%81/">#认证</a>
-            
-              <a href="/tags/Basic-Auth/">#Basic Auth</a>
-            
-              <a href="/tags/OAuth/">#OAuth</a>
-            
-              <a href="/tags/JWT/">#JWT</a>
-            
-              <a href="/tags/%E5%AE%89%E5%85%A8/">#安全</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/SAP/ABAP%E5%BC%80%E5%8F%91/abap-read-text-function/" target="_self">
-          SAP ABAP 长文本读取完整指南
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/SAP/ABAP%E5%BC%80%E5%8F%91/abap-read-text-function/" target="_self">
-        <div>
-          概述 在 SAP 系统中，许多业务对象都包含长文本信息，如采购订单的备注、销售订单的条款、物料主数据的说明等。这些长文本存储在表 STXH（文本抬头）和 STXL（文本行）中，通过标准函数 READ_TEXT 进行读取。 本文梳理了常见业务场景下的长文本读取方法，提供可复用的代码模板。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-07-28 00:00" pubdate>
-              2026-07-28
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SAP/" class="category-chain-item">SAP</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/SAP/ABAP%E5%BC%80%E5%8F%91/" class="category-chain-item">ABAP开发</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/ABAP/">#ABAP</a>
-            
-              <a href="/tags/READ-TEXT/">#READ_TEXT</a>
-            
-              <a href="/tags/%E9%95%BF%E6%96%87%E6%9C%AC/">#长文本</a>
-            
-              <a href="/tags/%E9%87%87%E8%B4%AD%E8%AE%A2%E5%8D%95/">#采购订单</a>
-            
-              <a href="/tags/%E9%94%80%E5%94%AE%E8%AE%A2%E5%8D%95/">#销售订单</a>
-            
-              <a href="/tags/%E7%89%A9%E6%96%99%E4%B8%BB%E6%95%B0%E6%8D%AE/">#物料主数据</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/value-investing-dcf-framework/" target="_self">
-          价值投资决策框架：DCF的本质是主观估值
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/value-investing-dcf-framework/" target="_self">
-        <div>
-          投资的底层逻辑可以凝练为一句话：判断当前市场价格是否低于一家优秀企业未来创造价值的合理估计。 这个判断遵循一条清晰的决策链——先筛选企业质量，再判断现金流可预测性，然后用 DCF 估算内在价值，最后与市场价格比较。其中最关键也最容易被误解的一环，是 DCF 估值。它不是一台精密的计算器，而是一面镜子：照出的是投资者自己对收益的要求、对风险的判断。  第一步：筛选优秀企业 DCF 估值的前提是企业未
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-07-09 08:00" pubdate>
-              2026-07-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%8A%95%E8%B5%84/" class="category-chain-item">投资</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/%E6%8A%95%E8%B5%84/%E7%90%86%E5%BF%B5/" class="category-chain-item">理念</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E4%BC%B0%E5%80%BC/">#估值</a>
-            
-              <a href="/tags/%E4%BB%B7%E5%80%BC%E6%8A%95%E8%B5%84/">#价值投资</a>
-            
-              <a href="/tags/%E5%AE%89%E5%85%A8%E8%BE%B9%E9%99%85/">#安全边际</a>
-            
-              <a href="/tags/DCF/">#DCF</a>
-            
-              <a href="/tags/%E6%8A%98%E7%8E%B0%E7%8E%87/">#折现率</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-
+<h1 class="sr-only">彼得陈奇的个人博客</h1><nav class="lib-domains" aria-label="按领域浏览"><a href="/topics/#sap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H4z M8 21h8 M12 17v4 M10 9l-2 2 2 2 M14 9l2 2-2 2"/></svg><span><b>SAP</b><small>开发与接口</small></span><em>12 篇</em></a><a href="/topics/#invest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18 M6 15l5-6 4 3 6-8 M16 4h5v5"/></svg><span><b>投资</b><small>企业与估值</small></span><em>17 篇</em></a><a href="/topics/#sport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a8 8 0 0112 11l-2 1-2-2-6 6-3-3 6-6-2-2z M15 19a2 2 0 104 0 2 2 0 10-4 0"/></svg><span><b>乒乓球</b><small>技术与实战</small></span><em>10 篇</em></a><a href="/topics/#mind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-4l-4-3v-4a8 8 0 0116 0v3l-3 1v4h-5v3 M10 9a3 3 0 116 0c0 2-3 2-3 4 M13 15v1"/></svg><span><b>心理学</b><small>认知与行为</small></span><em>1 篇</em></a></nav><div class="lib-layout"><section><div class="lib-heading"><h2>最新文章</h2><a href="/archives/">全部 40 篇 →</a></div><article class="lib-post"><div><a href="/topics/#sport">乒乓球</a> · 发球与比赛决策<time>2026-09-06</time></div><h2><a href="/乒乓球/训练/my-table-tennis-tactics-system/">我的乒乓球战术体系——三套发球衔接与固定落点</a></h2><p>乒乓球发球轮建立三套战术：长逆侧上旋压反手衔接正手快带；短逆侧下旋至正手小三角后反手劈长再快带；短侧下旋至反手小三角后正手劈长再反手快带。核心是以发球预设落点、劈长压迫、快带抢线路，并每板还原。</p></article><article class="lib-post"><div><a href="/topics/#invest">投资</a> · 市场周期与投资史<time>2026-08-31</time></div><h2><a href="/投资/理念/mastering-cycles-framework/">《周期》：构建周期判断框架，在极端中寻找机会</a></h2><p>霍华德·马克斯《周期》强调不预测时点而判断概率，通过估值、价格相对价值与周期位置调整攻守。经济、盈利、心理与信贷周期相互反馈，正反馈链延长繁荣也积累杠杆与估值脆弱性，需综合多周期判断所处位置。</p></article><article class="lib-post"><div><a href="/topics/#sap">SAP</a> · REST 接口与异常处理<time>2026-08-17</time></div><h2><a href="/SAP/PO接口开发/sap-po-rest-receiver-http-400-error-handling/">SAP PO REST Receiver Adapter 处理 HTTP 400 错误返回报文</a></h2><p>SAP PO 遇到 HTTP 400 时，如何让调用方拿到接口返回的业务错误信息？从 REST Receiver Adapter 的错误处理配置入手，说明返回状态、响应报文与 ESR 消息结构的配合。</p></article><article class="lib-post"><div><a href="/topics/#mind">心理学</a> · 社群与社会认同<time>2026-08-10</time></div><h2><a href="/心理学/社会心理/social-approval-in-internet-communities/">互联网社群中的社会认同：从心理机制到行为表演</a></h2><p>互联网社群中社会认同需求因内在或外在控制点而异，专业壁垒、财务自主与课题分离者较少依赖外部评价。平台将认同量化即时化并放大求认同行为，制造对立成为获取认同的捷径，易致极化，需建立内在价值标准。</p></article><article class="lib-post"><div><a href="/topics/#invest">投资</a> · 市场周期与投资史<time>2026-08-08</time></div><h2><a href="/投资/理念/investment-cycle-risk-attitude/">《周期》读书笔记：风险态度周期——市场钟摆与投资者情绪</a></h2><p>霍华德·马克斯指出市场价格波动更多源于投资者风险态度在容忍与规避间的钟摆式摆动。极端乐观时忽视估值、加杠杆，风险积聚；极端悲观时机会形成。投资需判断周期位置，在群体心理极端处保持逆向理性。</p></article><article class="lib-post"><div><a href="/topics/#sap">SAP</a> · REST 接口与异常处理<time>2026-08-06</time></div><h2><a href="/SAP/PO接口开发/sap-po-oauth-query-param-workaround/">SAP PO OAuth认证失败的Query Parameter替代方案</a></h2><p>SAP PO 的标准 OAuth 配置无法完成认证时，如何让 REST 适配器正确传递令牌？结合目标接口的参数约定，记录凭据传递、动态配置和返回报文验证的过程，以及日志脱敏注意事项。</p></article><article class="lib-post"><div><a href="/topics/#sap">SAP</a> · REST 接口与异常处理<time>2026-07-29</time></div><h2><a href="/SAP/PO接口开发/sap-po-rest-response-mapping-error-solution/">SAP PO REST接口返回映射报错：Content is not allowed in prolog 解决方案</a></h2><p>SAP PO 接口返回成功，映射却提示 Content is not allowed in prolog。沿着原始报文、返回格式和 REST 适配器逐步定位，检查 Convert to XML 选项并验证转换结果。</p></article><article class="lib-post"><div><a href="/topics/#sap">SAP</a> · REST 接口与异常处理<time>2026-07-29</time></div><h2><a href="/SAP/PO接口开发/api-authentication-methods/">API认证方式详解：从Basic Auth到OAuth 2.0</a></h2><p>梳理 Basic Auth、API Key、JWT 和 OAuth 2.0 的认证流程与适用场景。结合请求头、令牌有效期和授权范围，解释不同接口的身份校验方式，以及选择方案时需要考虑的限制。</p></article><article class="lib-post"><div><a href="/topics/#sap">SAP</a> · ABAP 与业务数据<time>2026-07-28</time></div><h2><a href="/SAP/ABAP开发/abap-read-text-function/">SAP ABAP 长文本读取完整指南</a></h2><p>SAP长文本存于STXH与STXL表，通过READ_TEXT函数读取，需指定ID、LANGUAGE、NAME、OBJECT等参数。采购订单抬头用F01、行项目用F05，销售订单用0001等文本ID，建议维护文本ID配置文档便于复用。</p></article><article class="lib-post"><div><a href="/topics/#invest">投资</a> · 估值方法与案例<time>2026-07-09</time></div><h2><a href="/投资/理念/value-investing-dcf-framework/">价值投资决策框架：DCF的本质是主观估值</a></h2><p>DCF本质是主观估值而非精密计算，前提是筛选出商业模式清晰、有护城河、行业空间足、管理层资本配置优秀且现金流可预测的企业。风险溢价因人而异，同一企业会得出不同合理价格，需留足安全边际。</p></article></section><aside class="lib-side"><a class="lib-side-item" href="/reading/"><strong>最近阅读<span>↗</span></strong><p>《风险投资史》</p><progress aria-label="阅读进度" max="100" value="67"></progress><small>2026-12-13 · 67%</small></a><a class="lib-side-item" href="/moments/"><strong>最新动态<span>↗</span></strong><p>今天单位教练来带训练，两个细节一下被点通了。 一、上步搓长之后，脚不能自己往回溜，眼睛还得盯住对方的动作 上步…</p><small>2026-12-08 · 乒乓球</small></a><a class="lib-side-item" href="/kanban/"><strong>近期计划<span>↗</span></strong><p>反手击球强化 — 强化板头触球意识与力达拍端</p><small>乒乓球 · 进行中</small></a><div class="lib-links"><a href="/tags/">标签索引</a><a href="/rss.xml">RSS 订阅</a></div></aside></div>
 
   <nav aria-label="navigation">
     <span class="pagination" id="pagination">
       <a class="extend prev" rel="prev" href="/"><i class="iconfont icon-arrowleft"></i></a><a class="page-number" href="/">1</a><span class="page-number current">2</span><a class="page-number" href="/page/3/#board">3</a><a class="page-number" href="/page/4/#board">4</a><a class="extend next" rel="next" href="/page/3/#board"><i class="iconfont icon-arrowright"></i></a>
     </span>
   </nav>
-
 
 
               </div>
@@ -1177,7 +463,7 @@
     
   </main>
 
-  <footer>
+  <footer><div class="lib-footer"><a href="/topics/">专题</a> · <a href="/tags/">标签</a> · <a href="/rss.xml">RSS 订阅</a></div>
     <div class="footer-inner">
   
     <div class="footer-content">
@@ -1192,38 +478,12 @@
 
   <!-- Scripts -->
   
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
 
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/vendor/jquery.min.js" ></script>
+<script  src="/vendor/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 
@@ -1235,7 +495,7 @@
 
 
 
-  <script  src="/js/local-search.js" ></script>
+  <script  src="/js/library-search.js" ></script>
 
 
 
